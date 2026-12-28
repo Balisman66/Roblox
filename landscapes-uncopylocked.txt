@@ -1,0 +1,308 @@
+LANDSCAPES UNCOPYLOCKED VERIFICADOS (busqueda 2026-12-28)
+======================================================================
+
+Metodo: placeId -> universeId (apis.roblox.com/universes/v1/places/{id}/universe)
+-> games.roblox.com/v1/games?universeIds=... campo copyingAllowed (sin cookie).
+Candidatos: catalogo ArchiveTeam Roblox/uncopylocked (5188 places) filtrado por
+landscape/terrain/mountain/forest/island/desert/canyon/... (172) + hilos de
+FxllenCode, OriginalJaiden, FIorentius y asimo3089. Total verificados: 194.
+Resultado: 163 con copyingAllowed=true y rootPlace==placeId.
+
+COMO BAJAR CUALQUIERA DE ESTOS A .rbxl (con tu cuenta logueada):
+  export ROBLOSECURITY='<tu-cookie>'   # o ROBLOX_API_KEY para places propios
+  ./descargar-rbxl.py https://www.roblox.com/games/<placeId>
+  # o en Studio: pagina del juego > menu (...) > Edit > File > Save to File
+  # o en el navegador: https://assetdelivery.roblox.com/v1/asset/?id=<placeId>
+
+----------------------------------------------------------------------
+A) MEJORES LANDSCAPES (terrain/showcase puros, verificados)
+----------------------------------------------------------------------
+4878757462	Ro-Thing (Desert) - desierto Medio Oriente, FIorentius. CONFIRMADO individual + pagina publica	[OK copyingAllowed=true]
+    https://www.roblox.com/games/4878757462
+9354698873	Tokala Lake {REALISTIC SHOWCASE UNCOPYLOCKED} - lago/bosque realista, JasmitYT	[OK copyingAllowed=true]
+    https://www.roblox.com/games/9354698873
+418965923	Buena Vista / Showcase - showcase de paisaje, asimo3089	[OK copyingAllowed=true]
+    https://www.roblox.com/games/418965923
+19138354	RoadRunner Canyon (2013) - canon, asimo3089	[OK copyingAllowed=true]
+    https://www.roblox.com/games/19138354
+132228078	Canyon / Demo (2013) - demo de terrain, asimo3089	[OK copyingAllowed=true]
+    https://www.roblox.com/games/132228078
+15722063	Coastline Highway / Showcase - costa, asimo3089	[OK copyingAllowed=true]
+    https://www.roblox.com/games/15722063
+160745215	Sundown / Showcase - atardecer, asimo3089	[OK copyingAllowed=true]
+    https://www.roblox.com/games/160745215
+143673876	Crosswinds / Showcase - viento/campo, asimo3089	[OK copyingAllowed=true]
+    https://www.roblox.com/games/143673876
+186677844	Port Gloom / Showcase - puerto oscuro, asimo3089	[OK copyingAllowed=true]
+    https://www.roblox.com/games/186677844
+9122411334	terraformation - alpha [uncopylocked] - generador de terreno procedural	[OK copyingAllowed=true]
+    https://www.roblox.com/games/9122411334
+13000256170	Lake Allusion [Uncopylocked] - lago grande jugable, cxllzz	[OK copyingAllowed=true]
+    https://www.roblox.com/games/13000256170
+100583121	Countryside Uncopylocked [Map] - campo, ProtoZenon	[OK copyingAllowed=true]
+    https://www.roblox.com/games/100583121
+6717781566	Open Source Nuclear Waste Land	[OK copyingAllowed=true]
+    https://www.roblox.com/games/6717781566
+6717940628	Open Source Antarctica	[OK copyingAllowed=true]
+    https://www.roblox.com/games/6717940628
+5983725563	Island Commision - isla grande (FxllenCode)	[OK copyingAllowed=true]
+    https://www.roblox.com/games/5983725563
+5960999533	MMORG Commison - Mountain-Valley (FxllenCode)	[OK copyingAllowed=true]
+    https://www.roblox.com/games/5960999533
+6163586767	Wasteland Comm. (FxllenCode)	[OK copyingAllowed=true]
+    https://www.roblox.com/games/6163586767
+6181173458	Wasteland Island 3 (FxllenCode)	[OK copyingAllowed=true]
+    https://www.roblox.com/games/6181173458
+12002924674	Desert - Latros	[OK copyingAllowed=true]
+    https://www.roblox.com/games/12002924674
+35192934	Moab [FREE] - desierto de Utah, FedoraMasterB98	[OK copyingAllowed=true]
+    https://www.roblox.com/games/35192934
+947563667	PIR Pilgrim Islands Reborn Uncopylocked - Free	[OK copyingAllowed=true]
+    https://www.roblox.com/games/947563667
+95206192	Flat Terrain - plantilla oficial Templates	[OK copyingAllowed=true]
+    https://www.roblox.com/games/95206192
+115797437	Mountain - plantilla oficial Templates	[OK copyingAllowed=true]
+    https://www.roblox.com/games/115797437
+103443219	CFramed Terrain - Now Uncopylocked!	[OK copyingAllowed=true]
+    https://www.roblox.com/games/103443219
+448601651	Terrain template [Uncopylocked!]	[OK copyingAllowed=true]
+    https://www.roblox.com/games/448601651
+5879609	RandomTerrainGen V1.0 Open Source (genera terrain en runtime)	[OK copyingAllowed=true]
+    https://www.roblox.com/games/5879609
+137687040	King's Landing Nigh-Infinite Terrain Demo - Shedletsky	[OK copyingAllowed=true]
+    https://www.roblox.com/games/137687040
+199533576	The Quarry (UNCOPYLOCKED!)	[OK copyingAllowed=true]
+    https://www.roblox.com/games/199533576
+111503983	Lakeshore [FREE] - FedoraMasterB98	[OK copyingAllowed=true]
+    https://www.roblox.com/games/111503983
+16454663889	Waterfall Island - Roblox Resources	[OK copyingAllowed=true]
+    https://www.roblox.com/games/16454663889
+17374256579	Volcano Island - Complete - Roblox Resources	[OK copyingAllowed=true]
+    https://www.roblox.com/games/17374256579
+445929	Emerald Forest - builderman (clasico)	[OK copyingAllowed=true]
+    https://www.roblox.com/games/445929
+438293	Elemental Lake - builderman (clasico)	[OK copyingAllowed=true]
+    https://www.roblox.com/games/438293
+5038416	Frozen Peak - Defaultio (clasico)	[OK copyingAllowed=true]
+    https://www.roblox.com/games/5038416
+5038430	The Wild West - Defaultio (clasico)	[OK copyingAllowed=true]
+    https://www.roblox.com/games/5038430
+
+----------------------------------------------------------------------
+B) DUDOSOS QUE VALE LA PENA INTENTAR (batch=true pero pagina no publica;
+   segun foro 2026, assetdelivery puede servir igual si estan uncopylocked)
+----------------------------------------------------------------------
+4929930657	Scottish highlands (FIorentius) - batch copyingAllowed=true, pero pagina Title-Unavailable
+4564507466	VlachSlv's Place Number: 53 (FIorentius, jungle) - batch=true, pagina Title-Unavailable
+37008340	Terrain Map {FREE SHOWCASE} - batch=true, pagina Title-Unavailable
+131058877	New Zealand [OPEN SOURCE] (Worthe) - batch=true, pagina Title-Unavailable
+5326950832	Roblox - Realistic Forest Demo - recheck individual=true, pagina Content Deleted
+
+----------------------------------------------------------------------
+C) DESCARTADOS (copyingAllowed=false confirmado)
+----------------------------------------------------------------------
+7504841246	[RTX] Realistic Landscape (Nexolt) - copyingAllowed=false (2 checks)
+5965342075	Vibe Forest ~ Chill, Hike, and Explore! - false
+14403	Chaos Canyon - false en batch
+
+----------------------------------------------------------------------
+D) LISTA COMPLETA VERIFICADA (163 places, por visitas)
+----------------------------------------------------------------------
+1818	visits=40350285	Roblox	Crossroads
+970046479	visits=3761114	Temple of Brickbattle	Chaos Canyon
+418965923	visits=1565465	asimo3089	Buena Vista / Showcase 
+62358791	visits=1358234	Kitteh6660	Volcano Escape Classic
+13000256170	visits=1257613	cxllzz	Lake Allusion [Uncopylocked]
+1501	visits=1196691	builderman	ROBLOX World Headquarters
+19138354	visits=908880	asimo3089	RoadRunner Canyon (2013)
+160745215	visits=812440	asimo3089	Sundown / Showcase (2014)
+297949	visits=661566	ICE128	□ CoasterCreator  V2.95 [Unlocked] □
+95206192	visits=614036	Templates	Flat Terrain
+5038430	visits=608955	Defaultio	The Wild West
+143673876	visits=406760	asimo3089	Crosswinds / Showcase (2014)
+2005325	visits=401899	SilentAssassin22	~Snowboarding~
+438293	visits=326379	builderman	Elemental Lake
+148892440	visits=323259	IsaacThePooper	[OLD] Frozen RPG
+116981642	visits=287691	Electiz	Modern Paradise [Uncopylocked]
+186677844	visits=278967	asimo3089	Port Gloom / Showcase
+445929	visits=254829	builderman	Emerald Forest
+15722063	visits=249817	asimo3089	Coastline Highway / Showcase (2013)
+35192934	visits=241938	FedoraMasterB98	Moab [FREE]
+158335760	visits=190226	spyagent388	Awesome Rollercoaster [OPEN SOURCE]
+12002924674	visits=187666	Latros	Desert
+12840295	visits=186363	Orange12345	Jeep Obby Desert Trails
+153574586	visits=180859	IsaacThePooper	[OLD] Frozen RPG: Elsa's Ice Castle
+126841	visits=146359	OfficerTom	Pilgrim Islands
+291708672	visits=143779	Rickyhunterfresh	just chilling
+460776678	visits=142967	chefdeletat	Dune Buggy
+1598	visits=140985	morgan	Sandy Place
+4568777	visits=140294	infernalpheanix	airplane crash to mystery island --updated--
+1235986294	visits=135437	Cube Cavern: Demon's Awakening	[uncopylocked] Cube Cavern: Demon's Awakening
+11823362	visits=133007	SiemnOfSiemn	|Live In The Forest!| 
+5038416	visits=125751	Defaultio	Frozen Peak
+2641475	visits=125087	kinglime	Lime Island 5 Star Hotel
+135455510	visits=109757	asimo3089	Equinox Station / Hub (2013)
+14239096301	visits=100287	Roblox Resources	Island Jump - Building
+9122411334	visits=87332	DampTruff Studios	terraformation - alpha [uncopylocked]
+545934	visits=85369	PCbut	Can you Climb to the Top of The Mountain to be VIP
+7945414	visits=79616	1goodguy	MEGA-VOLCANO: Escape to the Islands
+264719325	visits=51890	Templates	Pirate Island
+23141026	visits=41748	REM25	Silent Hill I: Homecoming [FOR SALE]
+4982101	visits=38977	BobBrick	Wasteland Tycoon
+129775	visits=37557	Reverse_Polarity	A... House on a Cliff?
+137687040	visits=35476	Shedletsky	King's Landing Nigh-Infinite Terrain Demo
+14238807008	visits=34599	Roblox Resources	Island Jump - Final
+155007940	visits=27919	M0RGOTH	Beach Simulation - Open Source
+28114484	visits=23890	BlackholeTrain	[Abandoned] Forest Temple (free)
+146038879	visits=20818	mrtitanic33	 Silent Hill
+1525	visits=20053	david.baszucki	Sandy Place
+63075719	visits=19088	Shedletsky	Overpowered Terrain Demo
+5879609	visits=18060	stravant	\±/....RandomTerrainGen V1.0.....\±/ «Open Source»
+5324	visits=16708	Cruss Kilderstrohe	Tank Terrain Course
+14239042199	visits=16648	Roblox Resources	Island Jump - Scripting
+403742	visits=11992	deerTGGGG	Oasis
+72839849	visits=11285	stravant	Island Hideaway [Open Source]
+3056977	visits=9829	HeartlessSora1234	Destiny Islands 
+121383123	visits=8483	KnightsAndNoobs	The Quarry Quiz! [Updated!] [Uncopylocked!]
+100583121	visits=6254	ProtoZenon	Countryside Uncopylocked [Map]
+1591	visits=5786	rostrow	Sandy Place
+28097	visits=5275	starschoy	Mountain Invation (Ultame cliff map)
+17374256579	visits=4900	Roblox Resources	Volcano Island - Complete
+144652029	visits=4386	SDuke_524	Competitive Mountain Climbing!
+2152603	visits=3922	glitch19	Islet Depot *uncopylocked*
+103443219	visits=3730	Nefix	CFramed Terrain - Now Uncopylocked!
+132228078	visits=3125	asimo3089	Canyon / Demo (2013)
+448601651	visits=3091	DieSoft	Terrain template [Uncopylocked!]
+1918816	visits=2907	SonicBoy	☆ Herolia - South Lake
+130315704	visits=2763	dble_u	[UNCOPYLOCKED] RACE THE CANYON!
+146461962	visits=1369	oozleglobe	town in a snowglobe 2013-2014 [uncopylocked]
+16454663889	visits=1354	Roblox Resources	Waterfall Island
+90241242	visits=1351	stravant	Adventure Island Gear
+947563667	visits=1290	Maelstronomer	PIR Pilgrim Islands Reborn Uncopylocked - Free
+1564	visits=1252	crasher	Sandy Place
+1587	visits=1148	pacmonk	Sandy Place
+13179174	visits=1070	SonicBoy	[Un-CopyLocked] Sword Fight: Green Hill
+167435081	visits=1068	EmojiVIP	Cliff House Cafe [Uncopylocked]
+21693	visits=1029	goomba	SharkRock Island
+5016	visits=949	candy	Candy's Island
+11529	visits=906	Ajax	deserted
+16750	visits=900	dada	my island resort not good built but good to relax
+5960999533	visits=807	FxllenCode	MMORG Commison (Mountain-Valley)
+1128093041	visits=725	ZKEUIN	Cube Cavern UNCOPYLOCKED
+9314455310	visits=691	Rchive	Heli Wars: Desert Attack [2008]
+13007	visits=685	Destroyer	Destroyer's mountain climb.
+6717781566	visits=602	OriginalJaiden	Open Source Nuclear Waste Land
+6717940628	visits=573	OriginalJaiden	Open Source Antarctica
+29612605	visits=561	malfact	Crystal Valley Roleplay
+86275067	visits=530	stravant	Terrain Gen Tests
+9596800264	visits=491	Classic Restoration	_[]_[]_[]_ Down Hill Extreme _[]_[]_[]_
+5983725563	visits=447	FxllenCode	Island Commision (Large Island)
+8980384941	visits=435	Rchive	The Killer ROLLER COASTER!! [2007]
+18623	visits=424	rosendo	Meadows
+11561	visits=417	roblox_user_5070	the wave cave
+9354698873	visits=394	JasmitYT	• Tokala Lake {REALSTIC SHOWCASE  UNCOPYLOCKED}🏕️
+11931	visits=374	joblox	Lakes And Rivers Coming Soon
+6163586767	visits=366	FxllenCode	Wasteland Comm.
+17374258806	visits=361	Roblox Resources	Volcano Island - Start
+24088	visits=356	ToaXavior	Brick Battle: Volcano Island
+125187269	visits=345	TheNexusAvenger	Terrain Test [Old by Open Sourced]
+5798157535	visits=337	FxllenCode	ShipGameCommission (Island 1)
+9125759331	visits=332	Rchive	Driver [2010]
+6181173458	visits=314	FxllenCode	Wasteland Island 3
+6167903740	visits=297	FxllenCode	Wasteland 2
+9991922254	visits=272	Templates	(SE) Classic
+1996522	visits=268	WBOT4	The cave, where it all started...
+241072004	visits=264	TheNexusAvenger	My first ever terrain generator
+13179197	visits=242	SonicBoy	[Un-CopyLocked] Mountain Zone
+13179184	visits=236	SonicBoy	[Un-CopyLocked] Sapphire Caves
+330214726	visits=233	TheNexusAvenger	Large Terrain Map Generation
+211413989	visits=207	TheNexusAvenger	Terrain Read/Write Test
+9549555161	visits=195	Classic Restoration	!!!DOWN HILL!!!
+144299620	visits=191	TheNexusAvenger	Terrain Doomspires [Regenerating Terrain Demo]
+9596772908	visits=185	Classic Restoration	Pirates of the Robloxian: Cold Coast
+199533576	visits=182	JarTheExploiter	The Quarry (UNCOPYLOCKED!)
+18717605460	visits=171	AnvarikBavarik_Old	UnCopylocked / 💎 MinersCave ⛏️
+283311914	visits=168	Mountebank	Not vortex cave
+9693932723	visits=168	Classic Restoration	Haunted Hill
+430873619	visits=161	Mistertitanic44	Redwood Forest
+5840214819	visits=152	FxllenCode	StarWarsCommision
+9991912465	visits=150	Templates	(SE) Baseplate
+9991933828	visits=143	Templates	(SE) Flat Terrain
+1527	visits=138	david.baszucki	Brickyard v3
+6768	visits=124	chillengirlF36	chillengirlF36's Place
+18390	visits=116	DesertStorm	DesertStorm's Place
+35074	visits=116	dracostudmaster	Death Canyon
+5869301955	visits=109	FxllenCode	StarWars4
+115797437	visits=108	Templates	Mountain
+5846091770	visits=102	FxllenCode	StarWarsMap2
+18742	visits=101	hillsiderobo	hillsiderobo's Place
+111503983	visits=90	FedoraMasterB98	Lakeshore [FREE]
+9711524366	visits=85	Classic Restoration	Death Valley
+10647407539	visits=84	Classic Restoration	Zombie Madness! - Hide In The Forest!
+5850597367	visits=75	FxllenCode	StarWars3
+19762	visits=71	hunter5000	****Hunter5000's Grand Lagoon Palace****
+196909362	visits=66	BlitzGcat	Free build! (OLD TERRAIN BUILD SCRIPT)
+214251252	visits=64	GamerKreep	D-Day (Omaha Beach) ᴼᴿᴵᴳᴵᴻᴬᴸ [BETA]
+1273328700	visits=61	Ashaw08	(R2K17 City Isles) Ashaw08's Place Number: 920
+9445866390	visits=50	Rchive	Narrows and Snowbound [2007]
+12651	visits=49	killakevin	killakevin's Place
+249649137	visits=48	TheNexusAvenger	Terrain Sphere Generator
+19301	visits=44	SnowStorm	SnowStorm's Place
+252553673	visits=42	Mistertitanic44	Mountain (Uncoplylocked)
+1049559140	visits=30	Ashaw08	my old city island with a huge tower (2017)
+12340139786	visits=19	NeoBuilder101	Forest Generator
+18164	visits=14	destruction	Forests of Alderaan
+32674	visits=13	driversED	driversED's Place
+3206	visits=12	lancemadanguit	roblox terrain test site
+11355	visits=5	roblox_user_4970	hilligas's Place
+14555	visits=4	AspectElandoria	legoisland2's Place
+19706	visits=3	CliffBasionRuins	CliffBasionRuins's Place
+1167633493	visits=3	Ashaw08	place with hills with towers on top of them (2017)
+15085	visits=2	BlakeX	BlakeX's Place
+15306	visits=2	dueler	Homie G Mountain
+15435	visits=2	RollerCoaster	RollerCoaster's Place
+1003128433	visits=2	Ashaw08	tall cliff tower island? (2017)
+463398009	visits=0	NotAScreb	Black Forest Imperium - Rally
+463399970	visits=0	NotAScreb	Coastal Combat - Marinio
+463413227	visits=0	NotAScreb	Imperium Empire - Argent Isles
+463438242	visits=0	NotAScreb	Ravanor - Desert
+463440928	visits=0	NotAScreb	Ro-Nation - Ice Mountain
+463442356	visits=0	NotAScreb	Ro-Nation - Suscipio Isles
+463450050	visits=0	NotAScreb	Team Arctic - Outpost
+12334111228	visits=0	xitttixtixtxixtixxtx	Piggy Forest Uncopylocked
+4878757462	visits=0	FIorentius	Ro-Thing (Desert)
+
+Nota: 33 candidatos mas no devolvieron universeId (place borrado/inaccesible
+en la API anonima). Sounds/animations de assets ajenos no funcionaran al
+republicar sin re-subirlos a tu cuenta (aviso habitual de estos hilos).
+
+----------------------------------------------------------------------
+E) MINAR MONTANAS / MINERIA verificada (18 uncopylocked)
+----------------------------------------------------------------------
+225271905	visits=7844450	Widgeon	Mining INC! [OPEN SOURCE]
+5038394	visits=6001710	Defaultio	Mining Tycoon
+2892050	visits=175790	Tuxwonder	:--- Miners Plaza ---:
+179994	visits=85833	SonOfSevenless	Gold Digger 2.0!
+379760	visits=65498	uberubert	Miners Heaven! (Broken)
+9368701	visits=31402	B0BBA	Deep Digz 2-D (Unlocked)
+22203845	visits=25336	QuintinityZero	Epic Mining [Broken] 
+5268331031	visits=19950	Roblox Resources	Gold Rush
+13488496	visits=10035	game4boy	- Mine tycoon - UnCopyLock my place. :) + 3
+400163670	visits=5120	TradeMeJoshJacobsPls	Miner Factory Tycoon
+796861949	visits=4579	Copied_Games1	Miners Eternity [Uncopylocked]
+2156696618	visits=1924	WeAreDevs85	Azure Mines Full Game (UncopyLocked With Scripts)
+13179178	visits=439	SonicBoy	[Un-CopyLocked] Crystal Highway
+11134027859	visits=411	SolarisEternus	Mining System
+13179207	visits=184	SonicBoy	[Never Released] The Crystals
+9126892899	visits=154	Rchive	Epic Mining 2 [2010]
+8557405022	visits=1	OldGameArchive	Deep Digz 2-D [2009]
+1347245616	visits=0	thienbao2109	Azure Mines (Uncopylocked)
+
+Mineria/montana copylocked (copyingAllowed=false, descartados):
+125927821145949	10K Steps	[⛰️] Mine a Mountain
+116790130327036	10K Steps	[🗻] Mine a Mountain 2
+136230533180641	Chorme Games	[❄️] Mine A Quarry!
+3015151	Noctrius	Mountain Miner Tycoon™
+151670365	Dummiez	The Quarry
+87617783250689	Badass Business	The Mine  ⛏️
+121026651633542	YaBoiHyperion	DigCrew-UNDERGROUND

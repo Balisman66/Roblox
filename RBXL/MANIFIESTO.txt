@@ -1,0 +1,204 @@
+MANIFIESTO RBXL - places uncopylocked VERIFICADOS, pendientes de descarga
+(verificacion 2026-12-28 via API copyingAllowed; ver ../landscapes-uncopylocked.txt)
+
+ESTADO: ninguno descargado aun. Roblox exige login incluso para
+uncopylocked (401 probado). Con TU cookie en tu terminal:
+  export ROBLOSECURITY='<tu-cookie>'
+  while read id; do ./descargar-rbxl.py -o RBXL "https://www.roblox.com/games/$id"; done < RBXL/ids.txt
+Los .rbxl quedan en esta carpeta y NO se suben a git (ver .gitignore):
+la licencia uncopylocked permite copiar/editar en Studio, no redistribuir
+el archivo de terceros. Abrir luego con: vinegar run RBXL/<archivo>.rbxl
+
+== LANDSCAPES (163) ==
+1818	Roblox	Crossroads	https://www.roblox.com/games/1818
+970046479	Temple of Brickbattle	Chaos Canyon	https://www.roblox.com/games/970046479
+418965923	asimo3089	Buena Vista / Showcase 	https://www.roblox.com/games/418965923
+62358791	Kitteh6660	Volcano Escape Classic	https://www.roblox.com/games/62358791
+13000256170	cxllzz	Lake Allusion [Uncopylocked]	https://www.roblox.com/games/13000256170
+1501	builderman	ROBLOX World Headquarters	https://www.roblox.com/games/1501
+19138354	asimo3089	RoadRunner Canyon (2013)	https://www.roblox.com/games/19138354
+160745215	asimo3089	Sundown / Showcase (2014)	https://www.roblox.com/games/160745215
+297949	ICE128	□ CoasterCreator  V2.95 [Unlocked] □	https://www.roblox.com/games/297949
+95206192	Templates	Flat Terrain	https://www.roblox.com/games/95206192
+5038430	Defaultio	The Wild West	https://www.roblox.com/games/5038430
+143673876	asimo3089	Crosswinds / Showcase (2014)	https://www.roblox.com/games/143673876
+2005325	SilentAssassin22	~Snowboarding~	https://www.roblox.com/games/2005325
+438293	builderman	Elemental Lake	https://www.roblox.com/games/438293
+148892440	IsaacThePooper	[OLD] Frozen RPG	https://www.roblox.com/games/148892440
+116981642	Electiz	Modern Paradise [Uncopylocked]	https://www.roblox.com/games/116981642
+186677844	asimo3089	Port Gloom / Showcase	https://www.roblox.com/games/186677844
+445929	builderman	Emerald Forest	https://www.roblox.com/games/445929
+15722063	asimo3089	Coastline Highway / Showcase (2013)	https://www.roblox.com/games/15722063
+35192934	FedoraMasterB98	Moab [FREE]	https://www.roblox.com/games/35192934
+158335760	spyagent388	Awesome Rollercoaster [OPEN SOURCE]	https://www.roblox.com/games/158335760
+12002924674	Latros	Desert	https://www.roblox.com/games/12002924674
+12840295	Orange12345	Jeep Obby Desert Trails	https://www.roblox.com/games/12840295
+153574586	IsaacThePooper	[OLD] Frozen RPG: Elsa's Ice Castle	https://www.roblox.com/games/153574586
+126841	OfficerTom	Pilgrim Islands	https://www.roblox.com/games/126841
+291708672	Rickyhunterfresh	just chilling	https://www.roblox.com/games/291708672
+460776678	chefdeletat	Dune Buggy	https://www.roblox.com/games/460776678
+1598	morgan	Sandy Place	https://www.roblox.com/games/1598
+4568777	infernalpheanix	airplane crash to mystery island --updated--	https://www.roblox.com/games/4568777
+1235986294	Cube Cavern: Demon's Awakening	[uncopylocked] Cube Cavern: Demon's Awakening	https://www.roblox.com/games/1235986294
+11823362	SiemnOfSiemn	|Live In The Forest!| 	https://www.roblox.com/games/11823362
+5038416	Defaultio	Frozen Peak	https://www.roblox.com/games/5038416
+2641475	kinglime	Lime Island 5 Star Hotel	https://www.roblox.com/games/2641475
+135455510	asimo3089	Equinox Station / Hub (2013)	https://www.roblox.com/games/135455510
+14239096301	Roblox Resources	Island Jump - Building	https://www.roblox.com/games/14239096301
+9122411334	DampTruff Studios	terraformation - alpha [uncopylocked]	https://www.roblox.com/games/9122411334
+545934	PCbut	Can you Climb to the Top of The Mountain to be VIP	https://www.roblox.com/games/545934
+7945414	1goodguy	MEGA-VOLCANO: Escape to the Islands	https://www.roblox.com/games/7945414
+264719325	Templates	Pirate Island	https://www.roblox.com/games/264719325
+23141026	REM25	Silent Hill I: Homecoming [FOR SALE]	https://www.roblox.com/games/23141026
+4982101	BobBrick	Wasteland Tycoon	https://www.roblox.com/games/4982101
+129775	Reverse_Polarity	A... House on a Cliff?	https://www.roblox.com/games/129775
+137687040	Shedletsky	King's Landing Nigh-Infinite Terrain Demo	https://www.roblox.com/games/137687040
+14238807008	Roblox Resources	Island Jump - Final	https://www.roblox.com/games/14238807008
+155007940	M0RGOTH	Beach Simulation - Open Source	https://www.roblox.com/games/155007940
+28114484	BlackholeTrain	[Abandoned] Forest Temple (free)	https://www.roblox.com/games/28114484
+146038879	mrtitanic33	 Silent Hill	https://www.roblox.com/games/146038879
+1525	david.baszucki	Sandy Place	https://www.roblox.com/games/1525
+63075719	Shedletsky	Overpowered Terrain Demo	https://www.roblox.com/games/63075719
+5879609	stravant	\±/....RandomTerrainGen V1.0.....\±/ «Open Source»	https://www.roblox.com/games/5879609
+5324	Cruss Kilderstrohe	Tank Terrain Course	https://www.roblox.com/games/5324
+14239042199	Roblox Resources	Island Jump - Scripting	https://www.roblox.com/games/14239042199
+403742	deerTGGGG	Oasis	https://www.roblox.com/games/403742
+72839849	stravant	Island Hideaway [Open Source]	https://www.roblox.com/games/72839849
+3056977	HeartlessSora1234	Destiny Islands 	https://www.roblox.com/games/3056977
+121383123	KnightsAndNoobs	The Quarry Quiz! [Updated!] [Uncopylocked!]	https://www.roblox.com/games/121383123
+100583121	ProtoZenon	Countryside Uncopylocked [Map]	https://www.roblox.com/games/100583121
+1591	rostrow	Sandy Place	https://www.roblox.com/games/1591
+28097	starschoy	Mountain Invation (Ultame cliff map)	https://www.roblox.com/games/28097
+17374256579	Roblox Resources	Volcano Island - Complete	https://www.roblox.com/games/17374256579
+144652029	SDuke_524	Competitive Mountain Climbing!	https://www.roblox.com/games/144652029
+2152603	glitch19	Islet Depot *uncopylocked*	https://www.roblox.com/games/2152603
+103443219	Nefix	CFramed Terrain - Now Uncopylocked!	https://www.roblox.com/games/103443219
+132228078	asimo3089	Canyon / Demo (2013)	https://www.roblox.com/games/132228078
+448601651	DieSoft	Terrain template [Uncopylocked!]	https://www.roblox.com/games/448601651
+1918816	SonicBoy	☆ Herolia - South Lake	https://www.roblox.com/games/1918816
+130315704	dble_u	[UNCOPYLOCKED] RACE THE CANYON!	https://www.roblox.com/games/130315704
+146461962	oozleglobe	town in a snowglobe 2013-2014 [uncopylocked]	https://www.roblox.com/games/146461962
+16454663889	Roblox Resources	Waterfall Island	https://www.roblox.com/games/16454663889
+90241242	stravant	Adventure Island Gear	https://www.roblox.com/games/90241242
+947563667	Maelstronomer	PIR Pilgrim Islands Reborn Uncopylocked - Free	https://www.roblox.com/games/947563667
+1564	crasher	Sandy Place	https://www.roblox.com/games/1564
+1587	pacmonk	Sandy Place	https://www.roblox.com/games/1587
+13179174	SonicBoy	[Un-CopyLocked] Sword Fight: Green Hill	https://www.roblox.com/games/13179174
+167435081	EmojiVIP	Cliff House Cafe [Uncopylocked]	https://www.roblox.com/games/167435081
+21693	goomba	SharkRock Island	https://www.roblox.com/games/21693
+5016	candy	Candy's Island	https://www.roblox.com/games/5016
+11529	Ajax	deserted	https://www.roblox.com/games/11529
+16750	dada	my island resort not good built but good to relax	https://www.roblox.com/games/16750
+5960999533	FxllenCode	MMORG Commison (Mountain-Valley)	https://www.roblox.com/games/5960999533
+1128093041	ZKEUIN	Cube Cavern UNCOPYLOCKED	https://www.roblox.com/games/1128093041
+9314455310	Rchive	Heli Wars: Desert Attack [2008]	https://www.roblox.com/games/9314455310
+13007	Destroyer	Destroyer's mountain climb.	https://www.roblox.com/games/13007
+6717781566	OriginalJaiden	Open Source Nuclear Waste Land	https://www.roblox.com/games/6717781566
+6717940628	OriginalJaiden	Open Source Antarctica	https://www.roblox.com/games/6717940628
+29612605	malfact	Crystal Valley Roleplay	https://www.roblox.com/games/29612605
+86275067	stravant	Terrain Gen Tests	https://www.roblox.com/games/86275067
+9596800264	Classic Restoration	_[]_[]_[]_ Down Hill Extreme _[]_[]_[]_	https://www.roblox.com/games/9596800264
+5983725563	FxllenCode	Island Commision (Large Island)	https://www.roblox.com/games/5983725563
+8980384941	Rchive	The Killer ROLLER COASTER!! [2007]	https://www.roblox.com/games/8980384941
+18623	rosendo	Meadows	https://www.roblox.com/games/18623
+11561	roblox_user_5070	the wave cave	https://www.roblox.com/games/11561
+9354698873	JasmitYT	• Tokala Lake {REALSTIC SHOWCASE  UNCOPYLOCKED}🏕️	https://www.roblox.com/games/9354698873
+11931	joblox	Lakes And Rivers Coming Soon	https://www.roblox.com/games/11931
+6163586767	FxllenCode	Wasteland Comm.	https://www.roblox.com/games/6163586767
+17374258806	Roblox Resources	Volcano Island - Start	https://www.roblox.com/games/17374258806
+24088	ToaXavior	Brick Battle: Volcano Island	https://www.roblox.com/games/24088
+125187269	TheNexusAvenger	Terrain Test [Old by Open Sourced]	https://www.roblox.com/games/125187269
+5798157535	FxllenCode	ShipGameCommission (Island 1)	https://www.roblox.com/games/5798157535
+9125759331	Rchive	Driver [2010]	https://www.roblox.com/games/9125759331
+6181173458	FxllenCode	Wasteland Island 3	https://www.roblox.com/games/6181173458
+6167903740	FxllenCode	Wasteland 2	https://www.roblox.com/games/6167903740
+9991922254	Templates	(SE) Classic	https://www.roblox.com/games/9991922254
+1996522	WBOT4	The cave, where it all started...	https://www.roblox.com/games/1996522
+241072004	TheNexusAvenger	My first ever terrain generator	https://www.roblox.com/games/241072004
+13179197	SonicBoy	[Un-CopyLocked] Mountain Zone	https://www.roblox.com/games/13179197
+13179184	SonicBoy	[Un-CopyLocked] Sapphire Caves	https://www.roblox.com/games/13179184
+330214726	TheNexusAvenger	Large Terrain Map Generation	https://www.roblox.com/games/330214726
+211413989	TheNexusAvenger	Terrain Read/Write Test	https://www.roblox.com/games/211413989
+9549555161	Classic Restoration	!!!DOWN HILL!!!	https://www.roblox.com/games/9549555161
+144299620	TheNexusAvenger	Terrain Doomspires [Regenerating Terrain Demo]	https://www.roblox.com/games/144299620
+9596772908	Classic Restoration	Pirates of the Robloxian: Cold Coast	https://www.roblox.com/games/9596772908
+199533576	JarTheExploiter	The Quarry (UNCOPYLOCKED!)	https://www.roblox.com/games/199533576
+18717605460	AnvarikBavarik_Old	UnCopylocked / 💎 MinersCave ⛏️	https://www.roblox.com/games/18717605460
+283311914	Mountebank	Not vortex cave	https://www.roblox.com/games/283311914
+9693932723	Classic Restoration	Haunted Hill	https://www.roblox.com/games/9693932723
+430873619	Mistertitanic44	Redwood Forest	https://www.roblox.com/games/430873619
+5840214819	FxllenCode	StarWarsCommision	https://www.roblox.com/games/5840214819
+9991912465	Templates	(SE) Baseplate	https://www.roblox.com/games/9991912465
+9991933828	Templates	(SE) Flat Terrain	https://www.roblox.com/games/9991933828
+1527	david.baszucki	Brickyard v3	https://www.roblox.com/games/1527
+6768	chillengirlF36	chillengirlF36's Place	https://www.roblox.com/games/6768
+18390	DesertStorm	DesertStorm's Place	https://www.roblox.com/games/18390
+35074	dracostudmaster	Death Canyon	https://www.roblox.com/games/35074
+5869301955	FxllenCode	StarWars4	https://www.roblox.com/games/5869301955
+115797437	Templates	Mountain	https://www.roblox.com/games/115797437
+5846091770	FxllenCode	StarWarsMap2	https://www.roblox.com/games/5846091770
+18742	hillsiderobo	hillsiderobo's Place	https://www.roblox.com/games/18742
+111503983	FedoraMasterB98	Lakeshore [FREE]	https://www.roblox.com/games/111503983
+9711524366	Classic Restoration	Death Valley	https://www.roblox.com/games/9711524366
+10647407539	Classic Restoration	Zombie Madness! - Hide In The Forest!	https://www.roblox.com/games/10647407539
+5850597367	FxllenCode	StarWars3	https://www.roblox.com/games/5850597367
+19762	hunter5000	****Hunter5000's Grand Lagoon Palace****	https://www.roblox.com/games/19762
+196909362	BlitzGcat	Free build! (OLD TERRAIN BUILD SCRIPT)	https://www.roblox.com/games/196909362
+214251252	GamerKreep	D-Day (Omaha Beach) ᴼᴿᴵᴳᴵᴻᴬᴸ [BETA]	https://www.roblox.com/games/214251252
+1273328700	Ashaw08	(R2K17 City Isles) Ashaw08's Place Number: 920	https://www.roblox.com/games/1273328700
+9445866390	Rchive	Narrows and Snowbound [2007]	https://www.roblox.com/games/9445866390
+12651	killakevin	killakevin's Place	https://www.roblox.com/games/12651
+249649137	TheNexusAvenger	Terrain Sphere Generator	https://www.roblox.com/games/249649137
+19301	SnowStorm	SnowStorm's Place	https://www.roblox.com/games/19301
+252553673	Mistertitanic44	Mountain (Uncoplylocked)	https://www.roblox.com/games/252553673
+1049559140	Ashaw08	my old city island with a huge tower (2017)	https://www.roblox.com/games/1049559140
+12340139786	NeoBuilder101	Forest Generator	https://www.roblox.com/games/12340139786
+18164	destruction	Forests of Alderaan	https://www.roblox.com/games/18164
+32674	driversED	driversED's Place	https://www.roblox.com/games/32674
+3206	lancemadanguit	roblox terrain test site	https://www.roblox.com/games/3206
+11355	roblox_user_4970	hilligas's Place	https://www.roblox.com/games/11355
+14555	AspectElandoria	legoisland2's Place	https://www.roblox.com/games/14555
+19706	CliffBasionRuins	CliffBasionRuins's Place	https://www.roblox.com/games/19706
+1167633493	Ashaw08	place with hills with towers on top of them (2017)	https://www.roblox.com/games/1167633493
+15085	BlakeX	BlakeX's Place	https://www.roblox.com/games/15085
+15306	dueler	Homie G Mountain	https://www.roblox.com/games/15306
+15435	RollerCoaster	RollerCoaster's Place	https://www.roblox.com/games/15435
+1003128433	Ashaw08	tall cliff tower island? (2017)	https://www.roblox.com/games/1003128433
+463398009	NotAScreb	Black Forest Imperium - Rally	https://www.roblox.com/games/463398009
+463399970	NotAScreb	Coastal Combat - Marinio	https://www.roblox.com/games/463399970
+463413227	NotAScreb	Imperium Empire - Argent Isles	https://www.roblox.com/games/463413227
+463438242	NotAScreb	Ravanor - Desert	https://www.roblox.com/games/463438242
+463440928	NotAScreb	Ro-Nation - Ice Mountain	https://www.roblox.com/games/463440928
+463442356	NotAScreb	Ro-Nation - Suscipio Isles	https://www.roblox.com/games/463442356
+463450050	NotAScreb	Team Arctic - Outpost	https://www.roblox.com/games/463450050
+12334111228	xitttixtixtxixtixxtx	Piggy Forest Uncopylocked	https://www.roblox.com/games/12334111228
+4878757462	FIorentius	Ro-Thing (Desert)	https://www.roblox.com/games/4878757462
+
+== MINAR MONTANAS / MINERIA (18) ==
+225271905	Widgeon	Mining INC! [OPEN SOURCE]	https://www.roblox.com/games/225271905
+5038394	Defaultio	Mining Tycoon	https://www.roblox.com/games/5038394
+2892050	Tuxwonder	:--- Miners Plaza ---:	https://www.roblox.com/games/2892050
+179994	SonOfSevenless	Gold Digger 2.0!	https://www.roblox.com/games/179994
+379760	uberubert	Miners Heaven! (Broken)	https://www.roblox.com/games/379760
+9368701	B0BBA	Deep Digz 2-D (Unlocked)	https://www.roblox.com/games/9368701
+22203845	QuintinityZero	Epic Mining [Broken] 	https://www.roblox.com/games/22203845
+5268331031	Roblox Resources	Gold Rush	https://www.roblox.com/games/5268331031
+13488496	game4boy	- Mine tycoon - UnCopyLock my place. :) + 3	https://www.roblox.com/games/13488496
+400163670	TradeMeJoshJacobsPls	Miner Factory Tycoon	https://www.roblox.com/games/400163670
+796861949	Copied_Games1	Miners Eternity [Uncopylocked]	https://www.roblox.com/games/796861949
+2156696618	WeAreDevs85	Azure Mines Full Game (UncopyLocked With Scripts)	https://www.roblox.com/games/2156696618
+13179178	SonicBoy	[Un-CopyLocked] Crystal Highway	https://www.roblox.com/games/13179178
+11134027859	SolarisEternus	Mining System	https://www.roblox.com/games/11134027859
+13179207	SonicBoy	[Never Released] The Crystals	https://www.roblox.com/games/13179207
+9126892899	Rchive	Epic Mining 2 [2010]	https://www.roblox.com/games/9126892899
+8557405022	OldGameArchive	Deep Digz 2-D [2009]	https://www.roblox.com/games/8557405022
+1347245616	thienbao2109	Azure Mines (Uncopylocked)	https://www.roblox.com/games/1347245616
+
+== MINERIA COPYLOCKED (descartados) ==
+125927821145949	10K Steps	[⛰️] Mine a Mountain	copyingAllowed=false
+116790130327036	10K Steps	[🗻] Mine a Mountain 2	copyingAllowed=false
+136230533180641	Chorme Games	[❄️] Mine A Quarry!	copyingAllowed=false
+3015151	Noctrius	Mountain Miner Tycoon™	copyingAllowed=false
+151670365	Dummiez	The Quarry	copyingAllowed=false
+87617783250689	Badass Business	The Mine  ⛏️	copyingAllowed=false
+121026651633542	YaBoiHyperion	DigCrew-UNDERGROUND	copyingAllowed=false

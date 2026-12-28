@@ -1,0 +1,5 @@
+
+# Binarios descargados: no redistribuir places de terceros en git
+RBXL/*.rbxl
+RBXL/*.rbxlx
+rbxl/
