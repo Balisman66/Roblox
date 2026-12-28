@@ -159,7 +159,7 @@
 
   # Formulario de registro (rellenado en la sesion real):
   #   Birthday: Month/Day/Year (desplegables: clic y opcion, p. ej. June, 10;
-  #             en Year teclear 1998 + Return funciona por typeahead)
+  #             en Year teclear <AAAA> + Return funciona por typeahead)
   #   Username: <TuUsuario>   Password: <generada-e-segura>
   #   Sign Up  ->  CAPTCHA "Verify you're human / Press and hold"
   #   IMPORTANTE: el press-and-hold lo pulsa una PERSONA (ver seccion 8).
