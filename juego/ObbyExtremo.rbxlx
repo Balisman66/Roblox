@@ -1,0 +1,798 @@
+<roblox version="4">
+  <Item class="ServerScriptService" referent="0">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Script" referent="1">
+      <Properties>
+        <string name="Name">Main</string>
+        <token name="RunContext">0</token>
+        <string name="Source"><![CDATA[-- Obby Extremo: lógica principal del servidor
+local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local RunService = game:GetService("RunService")
+
+local map = Workspace:WaitForChild("Map")
+local spawnLocation = map:WaitForChild("SpawnLocation")
+
+local checkpoints = {} -- [player] = CFrame al que volver al reaparecer
+local coins = {}
+local movers = {}
+
+local function playerFromCharacter(character)
+	for _, player in Players:GetPlayers() do
+		if player.Character == character then
+			return player
+		end
+	end
+	return nil
+end
+
+local function teleport(player, cframe)
+	local character = player.Character
+	if not character then
+		return
+	end
+	local root = character:WaitForChild("HumanoidRootPart", 5)
+	if root then
+		root.CFrame = cframe
+	end
+end
+
+local function sendToSpawn(player)
+	teleport(player, spawnLocation.CFrame + Vector3.new(0, 4, 0))
+end
+
+local function stats(player)
+	return player:FindFirstChild("leaderstats")
+end
+
+Players.PlayerAdded:Connect(function(player)
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	leaderstats.Parent = player
+
+	local coinsValue = Instance.new("IntValue")
+	coinsValue.Name = "Coins"
+	coinsValue.Parent = leaderstats
+
+	local stageValue = Instance.new("IntValue")
+	stageValue.Name = "Etapa"
+	stageValue.Parent = leaderstats
+
+	local winsValue = Instance.new("IntValue")
+	winsValue.Name = "Victorias"
+	winsValue.Parent = leaderstats
+
+	player.CharacterAdded:Connect(function()
+		local checkpoint = checkpoints[player]
+		if checkpoint then
+			teleport(player, checkpoint)
+		end
+	end)
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	checkpoints[player] = nil
+end)
+
+for _, part in map:GetChildren() do
+	if not part:IsA("BasePart") then
+		continue
+	end
+
+	if part.Name == "Moving1" then
+		table.insert(movers, {
+			part = part,
+			home = part.Position,
+			axis = Vector3.new(1, 0, 0),
+			amp = 6,
+			speed = 1.2,
+			phase = 0,
+		})
+	elseif part.Name == "Moving2" then
+		table.insert(movers, {
+			part = part,
+			home = part.Position,
+			axis = Vector3.new(0, 0, 1),
+			amp = 6,
+			speed = 1.0,
+			phase = 1.5,
+		})
+	elseif string.sub(part.Name, 1, 4) == "Coin" then
+		table.insert(coins, part)
+		part.Touched:Connect(function(hit)
+			if part:GetAttribute("Collected") then
+				return
+			end
+			local player = playerFromCharacter(hit.Parent)
+			if not player then
+				return
+			end
+			part:SetAttribute("Collected", true)
+			part.Transparency = 1
+			part.CanCollide = false
+			local ls = stats(player)
+			if ls then
+				ls.Coins.Value += 1
+			end
+		end)
+	elseif string.sub(part.Name, 1, 10) == "Checkpoint" then
+		local stage = tonumber(string.sub(part.Name, 11)) or 0
+		part.Touched:Connect(function(hit)
+			local player = playerFromCharacter(hit.Parent)
+			if not player then
+				return
+			end
+			checkpoints[player] = part.CFrame + Vector3.new(0, 4, 0)
+			local ls = stats(player)
+			if ls then
+				ls.Etapa.Value = stage
+			end
+		end)
+	elseif string.sub(part.Name, 1, 4) == "Lava" then
+		part.Touched:Connect(function(hit)
+			local humanoid = hit.Parent and hit.Parent:FindFirstChildOfClass("Humanoid")
+			if humanoid then
+				humanoid.Health = 0
+			end
+		end)
+	elseif part.Name == "Finish" then
+		part.Touched:Connect(function(hit)
+			local player = playerFromCharacter(hit.Parent)
+			if not player then
+				return
+			end
+			checkpoints[player] = nil
+			local ls = stats(player)
+			if ls then
+				ls.Victorias.Value += 1
+				ls.Etapa.Value = 0
+			end
+			print(player.Name .. " ha llegado a la meta")
+			task.defer(sendToSpawn, player)
+		end)
+	end
+end
+
+RunService.Heartbeat:Connect(function()
+	local t = os.clock()
+	for _, mover in movers do
+		mover.part.Position = mover.home + mover.axis * (math.sin(t * mover.speed + mover.phase) * mover.amp)
+	end
+	for _, coin in coins do
+		if not coin:GetAttribute("Collected") then
+			coin.CFrame = CFrame.new(coin.Position) * CFrame.Angles(0, t * 2, 0)
+		end
+	end
+end)
+]]></string>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="StarterGui" referent="2">
+    <Properties>
+      <string name="Name">StarterGui</string>
+    </Properties>
+    <Item class="LocalScript" referent="3">
+      <Properties>
+        <string name="Name">Hud</string>
+        <string name="Source"><![CDATA[-- HUD con las instrucciones del obby
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "ObbyHud"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local title = Instance.new("TextLabel")
+title.BackgroundTransparency = 0.4
+title.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.GothamBold
+title.TextScaled = true
+title.Position = UDim2.new(0, 12, 0, 12)
+title.Size = UDim2.new(0, 560, 0, 42)
+title.Text = "Obby Extremo: pisa los pads azules, recoge monedas y llega a la meta"
+title.Parent = gui
+
+local hint = Instance.new("TextLabel")
+hint.BackgroundTransparency = 0.4
+hint.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+hint.TextColor3 = Color3.fromRGB(255, 220, 120)
+hint.Font = Enum.Font.Gotham
+hint.TextScaled = true
+hint.Position = UDim2.new(0, 12, 1, -52)
+hint.Size = UDim2.new(0, 420, 0, 36)
+hint.Text = "Si caes en la lava, vuelves a tu ultimo checkpoint"
+hint.Parent = gui
+]]></string>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="Workspace" referent="4">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="NeedsPivotMigration">false</bool>
+    </Properties>
+    <Item class="Folder" referent="5">
+      <Properties>
+        <string name="Name">Map</string>
+      </Properties>
+      <Item class="SpawnLocation" referent="6">
+        <Properties>
+          <string name="Name">SpawnLocation</string>
+          <bool name="AllowTeamChangeOnTouch">false</bool>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">3397965</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>0</Y>
+            <Z>0</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>10</X>
+            <Y>1</Y>
+            <Z>10</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="7">
+        <Properties>
+          <string name="Name">LavaFloor</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <bool name="CanCollide">false</bool>
+          <Color3uint8 name="Color3uint8">16721421</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>-4</Y>
+            <Z>63</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>44</X>
+            <Y>1</Y>
+            <Z>150</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="8">
+        <Properties>
+          <string name="Name">Platform1</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">15898931</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>1</Y>
+            <Z>10</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>6</X>
+            <Y>1</Y>
+            <Z>6</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="9">
+        <Properties>
+          <string name="Name">Platform2</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">15898931</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>5</X>
+            <Y>2</Y>
+            <Z>20</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>6</X>
+            <Y>1</Y>
+            <Z>6</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="10">
+        <Properties>
+          <string name="Name">Platform3</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">15898931</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>3</Y>
+            <Z>30</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>7</X>
+            <Y>1</Y>
+            <Z>7</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="11">
+        <Properties>
+          <string name="Name">Checkpoint1</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <bool name="CanCollide">false</bool>
+          <Color3uint8 name="Color3uint8">2516735</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>3.75</Y>
+            <Z>30</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>4</X>
+            <Y>0.5</Y>
+            <Z>4</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="12">
+        <Properties>
+          <string name="Name">Platform4</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">15898931</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>-5</X>
+            <Y>4</Y>
+            <Z>40</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>6</X>
+            <Y>1</Y>
+            <Z>6</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="13">
+        <Properties>
+          <string name="Name">Moving1</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">10046962</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>5</Y>
+            <Z>50</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>5</X>
+            <Y>1</Y>
+            <Z>5</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="14">
+        <Properties>
+          <string name="Name">Platform5</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">15898931</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>6</Y>
+            <Z>62</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>6</X>
+            <Y>1</Y>
+            <Z>6</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="15">
+        <Properties>
+          <string name="Name">Platform6</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">15898931</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>5</X>
+            <Y>7</Y>
+            <Z>72</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>7</X>
+            <Y>1</Y>
+            <Z>7</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="16">
+        <Properties>
+          <string name="Name">Checkpoint2</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <bool name="CanCollide">false</bool>
+          <Color3uint8 name="Color3uint8">2516735</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="Position">
+            <X>5</X>
+            <Y>7.75</Y>
+            <Z>72</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>4</X>
+            <Y>0.5</Y>
+            <Z>4</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="17">
+        <Properties>
+          <string name="Name">Platform7</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">15898931</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>-5</X>
+            <Y>8</Y>
+            <Z>82</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>6</X>
+            <Y>1</Y>
+            <Z>6</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="18">
+        <Properties>
+          <string name="Name">Moving2</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">10046962</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>9</Y>
+            <Z>92</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>5</X>
+            <Y>1</Y>
+            <Z>5</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="19">
+        <Properties>
+          <string name="Name">Platform8</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">15898931</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>10</Y>
+            <Z>104</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>6</X>
+            <Y>1</Y>
+            <Z>6</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="20">
+        <Properties>
+          <string name="Name">Platform9</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">15898931</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>4</X>
+            <Y>11</Y>
+            <Z>114</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>7</X>
+            <Y>1</Y>
+            <Z>7</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="21">
+        <Properties>
+          <string name="Name">Checkpoint3</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <bool name="CanCollide">false</bool>
+          <Color3uint8 name="Color3uint8">2516735</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="Position">
+            <X>4</X>
+            <Y>11.75</Y>
+            <Z>114</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>4</X>
+            <Y>0.5</Y>
+            <Z>4</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="22">
+        <Properties>
+          <string name="Name">FinishPlatform</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">16767283</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>12</Y>
+            <Z>126</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>12</X>
+            <Y>1</Y>
+            <Z>12</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="23">
+        <Properties>
+          <string name="Name">Finish</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <bool name="CanCollide">false</bool>
+          <Color3uint8 name="Color3uint8">10892287</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>12.75</Y>
+            <Z>126</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>6</X>
+            <Y>0.5</Y>
+            <Z>6</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="24">
+        <Properties>
+          <string name="Name">ArchLeft</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">9211033</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>-4</X>
+            <Y>15.5</Y>
+            <Z>121</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>6</Y>
+            <Z>1</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="25">
+        <Properties>
+          <string name="Name">ArchRight</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">9211033</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>4</X>
+            <Y>15.5</Y>
+            <Z>121</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>6</Y>
+            <Z>1</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="26">
+        <Properties>
+          <string name="Name">ArchTop</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <Color3uint8 name="Color3uint8">9211033</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>18.5</Y>
+            <Z>121</Z>
+          </Vector3>
+          <Vector3 name="size">
+            <X>9</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="27">
+        <Properties>
+          <string name="Name">Coin1</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">true</bool>
+          <Color3uint8 name="Color3uint8">16767283</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>4</Y>
+            <Z>10</Z>
+          </Vector3>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.4</X>
+            <Y>2</Y>
+            <Z>2</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="28">
+        <Properties>
+          <string name="Name">Coin2</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">true</bool>
+          <Color3uint8 name="Color3uint8">16767283</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="Position">
+            <X>5</X>
+            <Y>5</Y>
+            <Z>20</Z>
+          </Vector3>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.4</X>
+            <Y>2</Y>
+            <Z>2</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="29">
+        <Properties>
+          <string name="Name">Coin3</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">true</bool>
+          <Color3uint8 name="Color3uint8">16767283</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="Position">
+            <X>-5</X>
+            <Y>7</Y>
+            <Z>40</Z>
+          </Vector3>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.4</X>
+            <Y>2</Y>
+            <Z>2</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="30">
+        <Properties>
+          <string name="Name">Coin4</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">true</bool>
+          <Color3uint8 name="Color3uint8">16767283</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>9</Y>
+            <Z>62</Z>
+          </Vector3>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.4</X>
+            <Y>2</Y>
+            <Z>2</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="31">
+        <Properties>
+          <string name="Name">Coin5</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">true</bool>
+          <Color3uint8 name="Color3uint8">16767283</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="Position">
+            <X>-5</X>
+            <Y>11</Y>
+            <Z>82</Z>
+          </Vector3>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.4</X>
+            <Y>2</Y>
+            <Z>2</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="32">
+        <Properties>
+          <string name="Name">Coin6</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">true</bool>
+          <Color3uint8 name="Color3uint8">16767283</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="Position">
+            <X>0</X>
+            <Y>13</Y>
+            <Z>104</Z>
+          </Vector3>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.4</X>
+            <Y>2</Y>
+            <Z>2</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="33">
+        <Properties>
+          <string name="Name">Coin7</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">true</bool>
+          <Color3uint8 name="Color3uint8">16767283</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="Position">
+            <X>4</X>
+            <Y>14</Y>
+            <Z>114</Z>
+          </Vector3>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.4</X>
+            <Y>2</Y>
+            <Z>2</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

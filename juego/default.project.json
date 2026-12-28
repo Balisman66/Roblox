@@ -1,0 +1,15 @@
+{
+  "name": "ObbyExtremo",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$path": "src/workspace"
+    },
+    "ServerScriptService": {
+      "$path": "src/server"
+    },
+    "StarterGui": {
+      "$path": "src/client"
+    }
+  }
+}
