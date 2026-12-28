@@ -1,0 +1,24 @@
+DESCARGADOS 2026-12-28 (directo, sin login; los places de Roblox siguen
+exigiendo cookie/sesion: probado exit=2/401 con Ro-Thing, Tokala Lake,
+Mining Tycoon y Mining INC!). Estos 4 archivos los publicaron sus autores:
+
+REALISTAS (adjuntos del hilo DevForum 825340, mapas open-source de FIorentius):
+- Scottish-highlands.rbxl   2448894 bytes  sha256 1576c7a70512dcf54c2826a069120e2017f4386e24533fc1cbb84ba952a23553
+- Ro-Thing-Desert.rbxl      1147632 bytes  sha256 c1768d29dc3cfa4d7aff49df0a609ab0285ae2704076390bc4345af1a181eeaf
+EL tercero del mismo hilo (VlachSlvs-Place-Number-53) no se bajo: pedido = 2.
+
+MINERIA:
+- minershaven.rbxl          7949775 bytes  sha256 3c7ac00b728331a4c72e3d41e0e68195c1cbb9bed54e9119fea396f55afffd76
+  Release oficial del creador (berezaa), licencia Apache-2.0.
+  https://github.com/berezaa/minershaven
+- Miners-Evolution.rbxl     1435562 bytes  sha256 e3289de7441f26e0fca30097dc794ba0e770e775a1176a460c5841c2a0cdea9b
+  Repo del autor (Testure), licencia GPLv3 si se redistribuye.
+  https://github.com/Testure/Miners-Evolution
+
+Todos empiezan con la magia "<roblox!" (place binario .rbxl valido).
+No pushear estos binarios a git (ver .gitignore): en RBXL/ quedan locales.
+Antes de publicar un juego basado en ellos, revisar los scripts en Studio
+(avisos de backdoors en los hilos originales) y cambiar marca/nombres
+comerciales de terceros (p. ej. "Miner's Haven", licencia Apache-2.0).
+
+Abrir:  vinegar run RBXL/<archivo>.rbxl
