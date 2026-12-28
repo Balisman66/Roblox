@@ -1,0 +1,248 @@
+====================================================================
+  issues.txt — CON QUE se hizo todo (clics, capturas, virtualizador,
+  navegador) y problemas encontrados en el camino.
+  Contexto: Ubuntu 24.04 x86_64 en GitHub Codespaces (VM en la nube,
+  4 vCPU AMD EPYC 7763, ~15 GiB RAM, SIN GPU y SIN pantalla).
+  Sin contrasenas ni codigos personales en este archivo (<PLACEHOLDER>).
+====================================================================
+
+--------------------------------------------------------------------
+RESUMEN DEL STACK USADO
+--------------------------------------------------------------------
+  Capa                       Herramienta / version
+  -------------------------  ------------------------------------------
+  VM/contenedor              GitHub Codespaces (Azure, AMD EPYC 7763)
+  Pantalla virtual           Xvfb (X.Org 21.1.11) en :99, 1280x800x24
+  Compatibilidad Windows     Wine 9.0 del sistema (solo verificacion)
+                             Vinegar v1.9.4 con su Wine "Kombucha"
+  Roblox Studio              0.751.0.7511605 (canal production),
+                             via Vinegar, renderer D3D11 (ver abajo)
+  GPU emulada por CPU        Mesa llvmpipe (OpenGL) + lavapipe (Vulkan)
+  Clics/teclado              xdotool 3.20160805.1 (XTest sobre :99)
+  Capturas de pantalla       ImageMagick 6.9.12-98 `import -window root`
+  Navegador                  Google Chrome 159.0.8154.112 (.deb oficial)
+  Control humano remoto      x11vnc 0.9.16 + websockify/noVNC (puerto 6080)
+  Gestor de ventanas         NINGUNO (Xvfb pelado; ver problemas)
+
+--------------------------------------------------------------------
+1) EL "VIRTUALIZADOR": Xvfb + Wine (no hay QEMU ni VirtualBox)
+--------------------------------------------------------------------
+El Codespace ya es una VM en la nube, pero eso no da pantalla ni GPU.
+Lo que hizo de "virtualizador de escritorio" fue Xvfb:
+
+  Xvfb :99 -screen 0 1280x800x24 -ac
+
+- Xvfb = "X virtual framebuffer": un servidor X que renderiza a un
+  buffer en memoria en vez de a un monitor. Crea el socket
+  /tmp/.X11-unix/X99; las apps se conectan con DISPLAY=:99.
+- -ac desactiva el control de acceso (si no, el socket en /tmp,
+  con sticky bit de root, daba errores de creacion de socket).
+- Sin esto, GTK/Wine/Chrome mueren con "Failed to open display"
+  (el entorno venia con DISPLAY vacio: headless total).
+- Truco de persistencia: lanzado con "&" dentro de un shell normal
+  muere cuando ese shell termina; hay que dejarlo en una sesion
+  de shell en background o con nohup.
+- NO hay window manager (WM) encima de Xvfb. Consecuencias:
+  * No existe _NET_ACTIVE_WINDOW: `xdotool windowactivate` falla
+    con "Your windowmanager claims not to support...".
+    Solucion usada: `xdotool search --name ... windowraise`.
+  * Las ventanas se solapan sin alt-tab ni minimizar real: hubo
+    que elevar Studio por encima de Chrome a mano (seccion 3).
+
+Wine NO es virtualizacion de hardware: traduce llamadas Windows
+a POSIX en tiempo de ejecucion. En la practica se uso el Wine que
+descarga Vinegar ("Kombucha", build propia parcheada para Studio,
+en ~/.local/share/vinegar/kombucha); el Wine 9.0 de Ubuntu
+(wine --version -> wine-9.0~repack-4build3) solo se instalo/
+verifico, Studio corrio con el de Vinegar.
+
+GPU "virtual" por CPU: sin tarjeta grafica, Mesa rederiza por
+software con llvmpipe (visto en `vulkaninfo --summary`:
+deviceName = llvmpipe LLVM 20.1.2). Studio se configuro con
+renderer "D3D11" (WineD3D -> OpenGL -> llvmpipe) porque con
+"DXVK" (D3D11->Vulkan lavapipe) Studio se caia a los ~4 segundos
+al llegar al login (TotalSessionTime=4 en su crash report).
+Con D3D11 funciono, pero lento (warnings de frame ~100 ms).
+
+--------------------------------------------------------------------
+2) CON QUE SE CAPTURABA PANTALLA
+--------------------------------------------------------------------
+  DISPLAY=:99 import -window root /tmp/opencode/captura.png
+
+- `import` es de ImageMagick 6.9.12-98 (paquete `imagemagick`).
+  -window root captura TODO el framebuffer de Xvfb (1280x800) en PNG.
+- Luego se leia el PNG con la herramienta de lectura de imagenes
+  (vision) y, a partir de lo que se veia, se decidian los clics.
+  Bucle de trabajo: captura -> leer -> clic/tecla -> captura...
+- Utilidades de apoyo para saber que ventanas existian:
+    DISPLAY=:99 xdpyinfo                 # ¿responde el display?
+    DISPLAY=:99 xwininfo -root -tree     # arbol de ventanas/titulos
+    pgrep -af RobloxStudioBeta.exe       # ¿sigue vivo Studio?
+- En la captura se llegaron a leer, entre otras cosas, la ventana
+  de progreso de Vinegar ("Installing WebView"), la pantalla de
+  login de Studio (incluido su codigo QR de inicio rapido) y el
+  editor con el juego ya abierto.
+- Limitacion: la captura root mezcla todas las ventanas solapadas;
+  por eso importaba el orden de elevacion (windowraise).
+
+--------------------------------------------------------------------
+3) CON QUE SE CLICKEABA EN ROBLOX STUDIO (xdotool / XTest)
+--------------------------------------------------------------------
+  sudo apt-get install -y xdotool        # xdotool 3.20160805.1
+
+xdotool inyecta eventos XTest (boton/teclado virtuales) sobre el
+display :99. No hay driver de raton fisico: todo es sintetico.
+Comandos usados (con su funcion):
+
+  DISPLAY=:99 xdotool mousemove X Y click 1
+      Mueve el puntero a (X,Y) en pixeles de 1280x800 y pulsa.
+      Las coordenadas se estimaban de la captura previa.
+      Ejemplos reales: Sign in (405,397) · menu File (48,20) ·
+      "Publish As" (72,446) · "Create new experience" (423,582) ·
+      radios No/No de edad (340,298) y (340,444).
+
+  DISPLAY=:99 xdotool type --delay 70 "texto"
+      Teclea texto (usuario, contrasena, nombre del juego...).
+
+  DISPLAY=:99 xdotool key Tab | Return | Escape | Page_Down
+  DISPLAY=:99 xdotool key ctrl+a          (seleccionar todo)
+  DISPLAY=:99 xdotool key BackSpace
+  DISPLAY=:99 xdotool key F5              (Play en Studio)
+  DISPLAY=:99 xdotool key shift+F5        (Stop)
+
+  DISPLAY=:99 xdotool search --name "ObbyExtremo" windowraise
+      Sube la ventana de Studio sobre Chrome (sin WM no hay
+      "activar ventana" clasico; ver seccion 1).
+
+  DISPLAY=:99 xdotool search --onlyvisible --name "Roblox" \
+      getwindowname %@                   # listar titulos visibles
+
+Errores tipicos vistos clicando a ciegas por coordenadas:
+- Si un clic no enfoca el campo esperado, el texto se teclea en
+  el campo anterior (paso: usuario+password concatenados). Fix:
+  navegar con Tab entre campos y VERIFICAR con captura antes de
+  enviar (nunca enviar a ciegas).
+- Sin WM, nada de alt-tab: si Chrome tapa a Studio, el clic va a
+  Chrome. Fix: windowraise de Studio antes de cliclear en el.
+
+El login de Studio NO se tecleo en Studio: su boton "Sign in"
+abre el navegador (Chrome) y la vuelta es por el esquema
+roblox-studio-auth:// -> handler de Vinegar (ver seccion 4).
+
+--------------------------------------------------------------------
+4) NAVEGADOR USADO: Google Chrome (no Chromium ni Firefox)
+--------------------------------------------------------------------
+  wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+  sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
+  # google-chrome --version  ->  159.0.8154.112
+
+Motivo: en Ubuntu 24.04 `chromium`/`firefox` de apt son snaps
+(inutiles en contenedor); el .deb de Google funciona directo.
+
+Lanzamiento (perfil de trabajo, en Xvfb):
+  DISPLAY=:99 google-chrome --no-sandbox --disable-dev-shm-usage \
+    --disable-gpu --no-first-run --user-data-dir=/tmp/chrome-profile \
+    --window-size=1280,800 https://www.roblox.com/CreateAccount
+  --no-sandbox: el sandbox de Chrome no puede usar user namespaces
+    en el contenedor. --disable-dev-shm-usage: /dev/shm pequeno.
+    --disable-gpu: render por CPU/swiftshader (no hay GPU).
+
+Flujos reales con Chrome:
+  a) Registro: roblox.com -> Sign Up (CreateAccount daba 404;
+     hay que entrar por el boton "Sign Up" del header).
+     Formulario: Birthday (selects nativos: el anio se elige
+     tecleando <AAAA> + Return, typeahead del <select>), Username,
+     Password. Al enviar: CAPTCHA "Verify you're human /
+     Press and hold" (Arkose). Ese paso NO lo hizo el bot:
+     se dejo preparado para la persona (seccion 5).
+  b) Login de la cuenta ya creada por la usuaria: roblox.com/login
+     con usuario+password -> entro a la primera, sin CAPTCHA ni
+     2FA, mostrando la home en espanol.
+  c) Login OAuth para Studio: al pulsar "Sign in" en Studio,
+     Winebrowser/xdg-open abrio OTRA ventana de Chrome (perfil
+     por defecto ~/.config/google-chrome, sin sesion):
+       - Dialogos de primera vez: Accept (terminos) -> OK ->
+         "Stay signed out" (no cuenta de Google).
+       - Pestana roblox.com/login?returnUrl=https://apis.roblox.com/oauth/...
+       - Login otra vez (mismas credenciales, <PLACEHOLDER>).
+       - "Autorizar acceso": Acepto (terminos actualizados).
+       - Chrome pregunta "Open Vinegar?" -> Open Vinegar.
+       - Vinegar recibe roblox-studio-auth:/?code=... y Studio
+         queda logueado y abre la place.
+     Para que ese handler funcione se fijaron los defaults:
+       gio mime x-scheme-handler/roblox-studio-auth org.vinegarhq.Vinegar.desktop
+       gio mime x-scheme-handler/http  google-chrome.desktop
+       gio mime x-scheme-handler/https google-chrome.desktop
+     Los popups "Save password?" de Chrome se descartaron
+     con "No thanks" (no guardar credenciales en el perfil).
+
+--------------------------------------------------------------------
+5) VNC/noVNC: el humano dentro del bucle (cuando toca a la persona)
+--------------------------------------------------------------------
+  sudo apt-get install -y x11vnc novnc websockify
+  x11vnc -display :99 -rfbport 5900 -passwdfile /tmp/.vncpasswd \
+    -forever -shared -bg
+  websockify --web=/usr/share/novnc/ 6080 127.0.0.1:5900 &
+
+Permite asomarse a la MISMA pantalla :99 desde el navegador del
+usuario (puerto 6080 redirigido por Codespaces, contrasena VNC
+temporal <PLACEHOLDER>, nunca la de Roblox). Se uso para dejar
+los pasos que exigen humano real: el "Press and hold" del
+registro y el escaneo del QR de verificacion de edad (Persona)
+al publicar. Jamas se intento saltar un CAPTCHA con extensiones
+ni solvers: ademas de bloquearse solo, pone la cuenta en riesgo.
+
+--------------------------------------------------------------------
+6) PROBLEMAS (issues) ENCONTRADOS Y SOLUCION
+--------------------------------------------------------------------
+ 1. DISPLAY vacio (headless): GUI imposible -> Xvfb :99.
+ 2. Xvfb moria al cerrar el shell que lo lanzaba -> sesion en
+    background persistente; verificar con xdpyinfo/pgrep.
+ 3. Socket X11 en /tmp/.X11-unix (root/sticky): Xvfb en salida.
+    -ac y probar mkdir; el modo TCP (-nolisten unix) no servia
+    porque nadie escuchaba en TCP por defecto.
+ 4. Vinegar 1.9.4 exige GTK 4.18 / Adw 1.6 y Ubuntu trae
+    4.14 / 1.5 ("Required GTK version 4.18" + SIGTRAP):
+    parche sed en los .ui (solo widgets basicos) y recompilar.
+ 5. libEGL ausente (wgl:egl_init Failed to load libEGL.so.1):
+    apt install libegl1 libgl1.
+ 6. XDG_RUNTIME_DIR invalido para Wine/DBus: mkdir 700 y export.
+ 7. DXVK+llvmpipe: crash de Studio a los ~4 s -> renderer D3D11.
+ 8. GameMode/portal DBus inexistente: gamemode=false en config
+    (errores, pero inofensivos) + dbus-run-session al lanzar.
+ 9. Inicio rapido por QR rechazado ("ubicacion no coincide...
+    misma red"): el Codespace esta en un datacenter. Solucion:
+    login normal usuario+password en Chrome + flujo OAuth.
+ 10. Sin window manager: windowactivate falla; ventanas se
+     solapan; usar windowraise y repetir capturas.
+ 11. Dialogo "stop this plugin" de Studio tapado por Chrome:
+     elevar Studio y responder No.
+ 12. Clics por coordenadas fragiles (campos concatenados):
+     Tab entre campos + captura de verificacion antes de enviar.
+ 13. Reinicio del servidor: /tmp se borro (perfiles de Chrome,
+     contrasenas temporales, VNC) pero sobrevivieron el repo y
+     ~/.local (Vinegar/Rojo). Hubo que regenerar VNC y rellenar
+     el formulario otra vez (script reproducible en el repo).
+ 14. Play de prueba con fps bajisimos por llvmpipe: la fisica/
+     eventos Touched pueden comportarse raro (contador del
+     marcador subia sin jugar "de verdad"). Pendiente de
+     revision con GPU real (p. ej. debounce en el script Finish).
+ 15. Publicacion publica bloqueada por verificacion de edad
+     (Persona, QR con el movil): la hizo/eligio hacerla la
+     titular; la experiencia quedo creada y privada en su cuenta.
+
+--------------------------------------------------------------------
+7) VERSIONES EXACTAS OBSERVADAS
+--------------------------------------------------------------------
+  Ubuntu 24.04.5 LTS · kernel 6.8.0 x86_64 · 4 vCPU · ~15 GiB RAM
+  Wine 9.0~repack-4build3 (sistema) · Kombucha de Vinegar (runtime)
+  Vinegar v1.9.4 (compilado, parche GTK 4.14)
+  Roblox Studio 0.751.0.7511605 production · renderer D3D11
+  Chrome 159.0.8154.112 · GTK 4.14.5 · libadwaita 1.5.0
+  Mesa llvmpipe LLVM 20.1.2 (256 bits) · X.Org server 21.1.11
+  xdotool 3.20160805.1 · ImageMagick 6.9.12-98 · x11vnc 0.9.16
+  Rojo 7.8.1 · Xvfb :99 1280x800x24
+
+Script que reproduce la instalacion completa (sin el login):
+  curl -fsSL https://raw.githubusercontent.com/Balisman66/Roblox/main/RobloxInstall.sh | sh
+====================================================================
