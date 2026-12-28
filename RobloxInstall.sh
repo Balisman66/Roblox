@@ -1,21 +1,23 @@
-#!/usr/bin/env bash
+#!/bin/sh
 # RobloxInstall.sh — Instala todo para correr Roblox Studio en Linux
 # (Wine + Vinegar + Chrome + Rojo) y compila el juego Obby Extremo.
+# Compatible con sh (dash/bash), sin dependencias de bash.
 #
 # Uso con curl (una sola linea):
-#   curl -fsSL https://raw.githubusercontent.com/Balisman66/Roblox/main/RobloxInstall.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Balisman66/Roblox/main/RobloxInstall.sh | sh
 #
 # Uso desde un clon del repo:
 #   ./RobloxInstall.sh
 #
 # Variables opcionales:
-#   ROBLOX_REPO_URL   URL del repo a clonar si no esta en el directorio actual
-#   ROBLOX_HOME       donde clonar (defecto: $HOME/Roblox)
-#   ROBLOX_VNC=1      arrancar ademas VNC/noVNC en el puerto 6080
+#   ROBLOX_REPO_URL        URL del repo a clonar si no esta en el directorio actual
+#   ROBLOX_HOME            donde clonar (defecto: $HOME/Roblox)
+#   ROBLOX_VNC=1           arrancar ademas VNC/noVNC en el puerto 6080
+#   ROBLOX_INSTALL_ONLY=1  instalar y configurar, sin abrir Studio al final
 #
 # Requisitos: Ubuntu/Debian x86_64 con sudo e internet (~2 GB de descargas
 # en el primer arranque de Studio). Sin GPU vale: usa Mesa por software.
-set -euo pipefail
+set -eu
 export DEBIAN_FRONTEND=noninteractive
 
 ROBLOX_REPO_URL="${ROBLOX_REPO_URL:-https://github.com/Balisman66/Roblox.git}"
@@ -31,7 +33,7 @@ command -v apt-get >/dev/null || { echo "ERROR: este script es para Ubuntu/Debia
 sudo -n true 2>/dev/null || echo "Aviso: puede pedir tu contrasena de sudo."
 
 # --- Localizar (o clonar) el repo con el juego ----------------------------
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-RobloxInstall.sh}")" 2>/dev/null && pwd || pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd || pwd)"
 if [ -f "$SCRIPT_DIR/juego/default.project.json" ]; then
   REPO_DIR="$SCRIPT_DIR"
 elif [ -f "./juego/default.project.json" ]; then
@@ -82,8 +84,8 @@ if [ ! -x ~/.local/bin/vinegar ]; then
   cd "vinegar-${VIN_VER}"
   sed -i 's/version="4.18"/version="4.14"/' data/ui/bootstrapper.ui data/ui/manager.ui
   sed -i 's/lib="libadwaita" version="1.6"/lib="libadwaita" version="1.5"/' data/ui/manager.ui
-  PREFIX=$HOME/.local make </dev/null
-  PREFIX=$HOME/.local make install </dev/null
+  PREFIX="$HOME/.local" make </dev/null
+  PREFIX="$HOME/.local" make install </dev/null
 fi
 ~/.local/bin/vinegar --help >/dev/null 2>&1 || true
 
@@ -110,6 +112,12 @@ if command -v gio >/dev/null; then
   gio mime x-scheme-handler/roblox-studio-auth org.vinegarhq.Vinegar.desktop >/dev/null 2>&1 || true
   gio mime x-scheme-handler/http google-chrome.desktop >/dev/null 2>&1 || true
   gio mime x-scheme-handler/https google-chrome.desktop >/dev/null 2>&1 || true
+fi
+
+if [ "${ROBLOX_INSTALL_ONLY:-0}" = "1" ]; then
+  log "Instalacion completa (ROBLOX_INSTALL_ONLY=1). Studio no se abre."
+  echo "Para iniciarlo:  \$DISPLAY=... vinegar run \"$PLACE_WIN\""
+  exit 0
 fi
 
 # --- 7) Pantalla (real o virtual) y VNC opcional ----------------------------
