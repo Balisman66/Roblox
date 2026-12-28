@@ -1,9 +1,7 @@
 
 # Roblox
 
-<p align="center">
-  <img src="[URL_DEL_LOGO_DE_ROBLOX](https://upload.wikimedia.org/wikipedia/commons/1/1e/Roblox_Logo_2025.png)" alt="Logo de Roblox" width="150">
-</p>
+![Logo de Roblox]([bbbbbbbbb](https://commons.wikimedia.org/wiki/File:Roblox_Logo_2025.png)
 
 ## Juego creado por comandos: Obby Extremo (`juego/`)
 
