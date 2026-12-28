@@ -1,5 +1,9 @@
 # Roblox
 
+<p align="center">
+  <img src="[URL_DEL_LOGO_DE_ROBLOX](https://upload.wikimedia.org/wikipedia/commons/1/1e/Roblox_Logo_2025.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)" alt="Logo de Roblox" width="150">
+</p>
+
 ## Juego creado por comandos: Obby Extremo (`juego/`)
 
 Obby de 3 checkpoints, 2 plataformas móviles, 7 monedas y una meta,
