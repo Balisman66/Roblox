@@ -1,7 +1,7 @@
 
 # Roblox
 
-![Logo de Roblox](https://commons.wikimedia.org/wiki/File:Roblox_Logo_2025.png)
+![Logo de Roblox](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Roblox_Corporation_2025_logo.svg/250px-Roblox_Corporation_2025_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail)
 
 ## Juego creado por comandos: Obby Extremo (`juego/`)
 
