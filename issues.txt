@@ -245,4 +245,71 @@ ni solvers: ademas de bloquearse solo, pone la cuenta en riesgo.
 
 Script que reproduce la instalacion completa (sin el login):
   curl -fsSL https://raw.githubusercontent.com/Balisman66/Roblox/main/RobloxInstall.sh | sh
+
+--------------------------------------------------------------------
+8) COMO SE CREO EL JUEGO Y DE QUE FORMATO ERA
+--------------------------------------------------------------------
+El juego NO se construyo a mano en el editor de Studio: se creo
+por comandos con Rojo 7.8.1 (toolchain de desarrollo para Roblox
+que trabaja con texto) y luego se abrio el archivo en Studio.
+
+Proyecto creado en el repo (carpeta juego/):
+  juego/default.project.json          Proyecto de Rojo: arbol del
+                                      DataModel y que carpeta va a
+                                      cada servicio.
+  juego/src/workspace/Map.model.json  Mapa estatico (instancias).
+  juego/src/server/Main.server.lua    Logica del servidor.
+  juego/src/client/Hud.client.lua     Logica del cliente (HUD).
+
+Asignacion Rojo (de archivo a instancia de Roblox):
+  Workspace           <- $path: src/workspace   (Map.model.json)
+  ServerScriptService <- $path: src/server      (*.server.lua = Script)
+  StarterGui          <- $path: src/client      (*.client.lua = LocalScript)
+  es decir: Main.server.lua se convierte en un Script y
+  Hud.client.lua en un LocalScript con su codigo en la propiedad Source.
+
+Formato del mapa (Map.model.json): JSON de instancias de Rojo:
+  { "name": "Map", "className": "Folder", "children": [ ... ] }
+  - "children" es una LISTA de instancias, cada una con su "name".
+    (Primer intento: objeto/mapa -> Rojo fallo con
+    "invalid type: map, expected a sequence"; se convirtio con un
+    script python que paso cada clave a {name, className, properties}.)
+  - Propiedades: Size/Position como arrays Vector3 [x,y,z],
+    Color como [r,g,b] en 0..1, Material como string ("Neon",
+    "SmoothPlastic"), Anchored true, Shape "Cylinder" en las
+    monedas, CanCollide/CanTouch segun la pieza.
+  - Contenido: SpawnLocation inicial, 9 plataformas, suelo de
+    lava Neon, Checkpoint1..3 (pads azules), Moving1/Moving2,
+    7 monedas Coin1..7, plataformas y pad de meta (Finish) y
+    el arco de la meta (ArchLeft/Right/Top): 27 Part + 1 Spawn.
+
+Logica dinamica (Main.server.lua, Luau):
+  - leaderstats con Coins, Etapa y Victorias por jugador.
+  - Checkpoint: al pisar el pad guarda su CFrame; al reaparecer
+    (CharacterAdded) te devuelve ahi y sube Etapa.
+  - Lava (prefijo "Lava"): Touched -> Humanoid.Health = 0.
+  - Monedas: giran cada Heartbeat; al tocarlas marcan atributo
+    Collected, se transparentan y suman +1 a Coins.
+  - Plataformas moviles: Position = origen + eje*sin(t*vel+phase).
+  - Finish: suma Victoria, resetea Etapa y vuelve al spawn.
+  El cliente (Hud.client.lua) crea dos TextLabel de ayuda.
+
+FORMATO DE SALIDA: .rbxlx
+  Comando de compilacion:
+    cd juego && ~/.local/bin/rojo build -o ObbyExtremo.rbxlx
+  - .rbxlx = formato XML (texto) del archivo de lugar de Roblox:
+    un XML con raiz <roblox version="4"> e <Item class="...">
+    por instancia, con <Properties> y el Source de los scripts
+    en texto plano. Es legible/diff-eable en git (por eso se eligio).
+  - .rbxl  = el mismo lugar pero en binario comprimido; Rojo lo
+    genera igual cambiando solo la extension de salida.
+  - Resultado: ObbyExtremo.rbxlx de 24.253 bytes. Validado por
+    comandos parseando el XML (sin Studio): Part x27,
+    SpawnLocation x1, Folder x1, Script x1, LocalScript x1 y
+    los servicios Workspace/ServerScriptService/StarterGui.
+  - Apertura: se cargo en Studio con
+    vinegar run 'Z:\<ruta>\juego\ObbyExtremo.rbxlx'
+    tras el login; el editor lo mostro en el Explorer
+    (Workspace > Map > SpawnLocation, checkpoints, monedas...)
+    y se probo con Play (F5) antes de publicarlo.
 ====================================================================
